@@ -1,0 +1,21 @@
+[package]
+name = "astral"
+version = "1.0.0"
+edition = "2021"
+authors = ["A.S.T.R.A.L Team"]
+description = "Advanced System & Theoretical Research Architecture Language Compiler"
+
+[dependencies]
+inkwell = { version = "0.4", features = ["llvm15-0"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+
+[profile.dev]
+opt-level = 0
+
+[[bin]]
+name = "astralc"
+path = "src/main.rs"
